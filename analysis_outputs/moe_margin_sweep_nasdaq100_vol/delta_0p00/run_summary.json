@@ -1,0 +1,124 @@
+{
+  "timestamp_utc": "2026-03-25T05:54:01.136462Z",
+  "output_dir": "/home/madhurthareja/itachicmd/hypernorm/analysis_outputs/moe_margin_sweep_nasdaq100_vol/delta_0p00",
+  "config": {
+    "horizons": [
+      1,
+      5,
+      21,
+      63
+    ],
+    "n_lags": 10,
+    "price_col": "ohlc_avg",
+    "company_col": "company",
+    "date_col": "date",
+    "flat_threshold_pct": 0.1,
+    "test_size": 0.2,
+    "n_splits_cv": 5,
+    "balance_classes": true,
+    "use_technical_indicators": true,
+    "use_event_features": false,
+    "event_feature_lags": [
+      1,
+      2,
+      3
+    ],
+    "event_feature_set": "dense_only",
+    "model_type": "moe",
+    "rsi_period": 14,
+    "aggregate_daily": true,
+    "flat_threshold_strategy": "atr_sqrt",
+    "atr_threshold_multiplier": 0.5,
+    "atr_up_multiplier": 0.6,
+    "atr_down_multiplier": 0.5,
+    "ensemble_logistic_weight": 0.5,
+    "prediction_margin_threshold": 0.0,
+    "log_run_metadata": true,
+    "tcn_hidden_channels": 64,
+    "tcn_num_layers": 3,
+    "tcn_kernel_size": 3,
+    "tcn_dropout": 0.1,
+    "tcn_lr": 0.001,
+    "tcn_batch_size": 256,
+    "tcn_max_epochs": 50,
+    "tcn_patience": 6,
+    "tcn_device": "auto",
+    "moe_expert_model": "ensemble",
+    "moe_cap_map_path": null,
+    "moe_cap_bucket_col": "cap_bucket",
+    "moe_cap_value_col": "market_cap",
+    "moe_cap_bins": 3,
+    "moe_bucket_type": "volatility",
+    "moe_volatility_col": "rolling_vol_20",
+    "moe_volatility_window": 20,
+    "moe_volatility_stat": "median"
+  },
+  "metrics_summary": [
+    {
+      "horizon": 1,
+      "acc_test": 0.6974336614461041,
+      "f1_macro_test": 0.4051399755435323
+    },
+    {
+      "horizon": 5,
+      "acc_test": 0.5671869047841217,
+      "f1_macro_test": 0.30719362698746683
+    },
+    {
+      "horizon": 21,
+      "acc_test": 0.47950580542994,
+      "f1_macro_test": 0.3192172493850604
+    },
+    {
+      "horizon": 63,
+      "acc_test": 0.45252065734201175,
+      "f1_macro_test": 0.3126077147075791
+    }
+  ],
+  "operability_summary": [
+    {
+      "horizon": 1,
+      "total_predictions": 34219,
+      "operable_predictions": 4390,
+      "operable_share": 0.1282913001548847,
+      "operable_accuracy": 0.32414578587699316
+    },
+    {
+      "horizon": 5,
+      "total_predictions": 34116,
+      "operable_predictions": 4119,
+      "operable_share": 0.12073513893774182,
+      "operable_accuracy": 0.24204904102937605
+    },
+    {
+      "horizon": 21,
+      "total_predictions": 33803,
+      "operable_predictions": 9503,
+      "operable_share": 0.2811288938851581,
+      "operable_accuracy": 0.23718825634010313
+    },
+    {
+      "horizon": 63,
+      "total_predictions": 32870,
+      "operable_predictions": 10990,
+      "operable_share": 0.33434742926680866,
+      "operable_accuracy": 0.24385805277525022
+    }
+  ],
+  "skipped_cases": [],
+  "files_written": [
+    "direction_classification_metrics.csv",
+    "direction_confusion_overall_h1.csv",
+    "direction_confusion_overall_h21.csv",
+    "direction_confusion_overall_h5.csv",
+    "direction_confusion_overall_h63.csv",
+    "direction_confusion_per_company.csv",
+    "direction_preds_h1.csv",
+    "direction_preds_h21.csv",
+    "direction_preds_h5.csv",
+    "direction_preds_h63.csv",
+    "direction_readme.txt",
+    "moe_bucket_metrics.csv",
+    "moe_feature_importance_summary.csv"
+  ]
+}

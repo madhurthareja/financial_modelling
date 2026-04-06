@@ -1,0 +1,32 @@
+{
+  "n_companies": 7,
+  "n_top_terms_total": 140,
+  "multi_word_ratio": 0.9642857142857143,
+  "ubiquitous_terms_top": {
+    "error_correction": 3,
+    "android_user": 2,
+    "error correction": 2,
+    "android_xr": 2,
+    "lucid_group": 2,
+    "gb_ram": 2,
+    "majorana": 2,
+    "samsung_galaxy": 2,
+    "supercomputer_septillion": 2,
+    "supercomputer septillion": 2,
+    "reactor_smrs": 2,
+    "majorana_chip": 2,
+    "project_moohan": 2,
+    "amazon_prime_video": 1,
+    "camera_capability": 1,
+    "big_spring": 1,
+    "camera_setup": 1,
+    "carbon_credit": 1,
+    "ceo_jensen ai_development": 1,
+    "child_safety": 1
+  },
+  "short_terms_freq_top": {},
+  "total_tokens_approx": 5975916,
+  "detected_bigrams_total": 1331111,
+  "selected_bigrams": 5000,
+  "score_mode": "npmi"
+}

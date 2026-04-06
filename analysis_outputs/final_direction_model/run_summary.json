@@ -1,0 +1,122 @@
+{
+  "timestamp_utc": "2026-02-26T06:52:29.912589Z",
+  "output_dir": "/home/madhurthareja/itachicmd/hypernorm/analysis_outputs/final_direction_model",
+  "config": {
+    "horizons": [
+      1,
+      5,
+      21,
+      63
+    ],
+    "n_lags": 10,
+    "price_col": "ohlc_avg",
+    "company_col": "company",
+    "date_col": "date",
+    "flat_threshold_pct": 0.1,
+    "test_size": 0.2,
+    "n_splits_cv": 5,
+    "balance_classes": true,
+    "use_technical_indicators": true,
+    "use_event_features": true,
+    "model_type": "ensemble",
+    "rsi_period": 14,
+    "aggregate_daily": true,
+    "flat_threshold_strategy": "atr_sqrt",
+    "atr_threshold_multiplier": 0.5,
+    "atr_up_multiplier": 0.6,
+    "atr_down_multiplier": 0.5,
+    "ensemble_logistic_weight": 0.5,
+    "prediction_margin_threshold": 0.15,
+    "log_run_metadata": true,
+    "tcn_hidden_channels": 64,
+    "tcn_num_layers": 3,
+    "tcn_kernel_size": 3,
+    "tcn_dropout": 0.1,
+    "tcn_lr": 0.001,
+    "tcn_batch_size": 256,
+    "tcn_max_epochs": 50,
+    "tcn_patience": 6,
+    "tcn_device": "auto"
+  },
+  "metrics_summary": [
+    {
+      "horizon": 1,
+      "acc_test": 0.42653061224489797,
+      "f1_macro_test": 0.2829798586101107,
+      "acc_cv_mean": 0.485667954050307,
+      "f1_macro_cv_mean": 0.30199003075412095
+    },
+    {
+      "horizon": 5,
+      "acc_test": 0.24625850340136052,
+      "f1_macro_test": 0.1608291179719751,
+      "acc_cv_mean": 0.371262520159579,
+      "f1_macro_cv_mean": 0.281502997469384
+    },
+    {
+      "horizon": 21,
+      "acc_test": 0.3979591836734694,
+      "f1_macro_test": 0.25255102040816324,
+      "acc_cv_mean": 0.4542855020796197,
+      "f1_macro_cv_mean": 0.2817330929480709
+    },
+    {
+      "horizon": 63,
+      "acc_test": 0.26666666666666666,
+      "f1_macro_test": 0.147296090153233,
+      "acc_cv_mean": 0.32140416772769714,
+      "f1_macro_cv_mean": 0.22106242349036836
+    }
+  ],
+  "operability_summary": [
+    {
+      "horizon": 1,
+      "total_predictions": 60,
+      "operable_predictions": 32,
+      "operable_share": 0.5333333333333333,
+      "operable_accuracy": 0.09375
+    },
+    {
+      "horizon": 5,
+      "total_predictions": 60,
+      "operable_predictions": 34,
+      "operable_share": 0.5666666666666667,
+      "operable_accuracy": 0.11764705882352941
+    },
+    {
+      "horizon": 21,
+      "total_predictions": 60,
+      "operable_predictions": 24,
+      "operable_share": 0.4,
+      "operable_accuracy": 0.125
+    },
+    {
+      "horizon": 63,
+      "total_predictions": 60,
+      "operable_predictions": 17,
+      "operable_share": 0.2833333333333333,
+      "operable_accuracy": 0.058823529411764705
+    }
+  ],
+  "files_written": [
+    "direction_classification_metrics.csv",
+    "direction_confusion_overall_h1.csv",
+    "direction_confusion_overall_h2.csv",
+    "direction_confusion_overall_h21.csv",
+    "direction_confusion_overall_h3.csv",
+    "direction_confusion_overall_h4.csv",
+    "direction_confusion_overall_h5.csv",
+    "direction_confusion_overall_h63.csv",
+    "direction_confusion_per_company.csv",
+    "direction_preds_h1.csv",
+    "direction_preds_h2.csv",
+    "direction_preds_h21.csv",
+    "direction_preds_h3.csv",
+    "direction_preds_h4.csv",
+    "direction_preds_h5.csv",
+    "direction_preds_h63.csv",
+    "direction_readme.txt",
+    "feature_importance_summary.csv",
+    "run_summary.json"
+  ]
+}
