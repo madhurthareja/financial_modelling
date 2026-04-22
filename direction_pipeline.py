@@ -14,6 +14,8 @@ import warnings
 import numpy as np
 import pandas as pd
 
+from kg_features import attach_kg_snapshot_features
+
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
@@ -354,6 +356,13 @@ class DirectionConfig:
     use_event_features: bool = False
     event_feature_lags: Tuple[int, ...] = (1, 2, 3)
     event_feature_set: str = 'dense_only'
+    use_kg_features: bool = False
+    kg_uri: str = 'neo4j://127.0.0.1:7687'
+    kg_user: str | None = None
+    kg_password: str | None = None
+    kg_database: str = 'neo4j'
+    kg_timeout_s: float = 30.0
+    kg_fill_value: float = 0.0
     model_type: str = 'logistic'
     rsi_period: int = 14
     aggregate_daily: bool = True
@@ -848,6 +857,7 @@ def _get_feature_cols(Xy: pd.DataFrame, cfg: DirectionConfig) -> List[str]:
         c for c in Xy.columns
         if c.startswith('lag_') or c in TECH_FEATURES or (cfg.use_event_features and c in EVENT_FEATURES)
         or (cfg.use_event_features and c.startswith(tuple(f"{col}_lag" for col in EVENT_FEATURES)))
+        or (cfg.use_kg_features and c.startswith('kg_'))
     ]
 
 
@@ -1781,6 +1791,11 @@ def _run_moe_pipeline(df: pd.DataFrame, cfg: DirectionConfig, outdir: Path) -> N
             f'Use event features: {cfg.use_event_features}\n'
             f'Event feature lags: {list(cfg.event_feature_lags)}\n'
             f'Event feature set: {cfg.event_feature_set}\n'
+            f'Use KG features: {cfg.use_kg_features}\n'
+            f'KG URI: {cfg.kg_uri}\n'
+            f'KG database: {cfg.kg_database}\n'
+            f'KG timeout (s): {cfg.kg_timeout_s}\n'
+            f'KG fill value: {cfg.kg_fill_value}\n'
             f'Aggregate daily: {cfg.aggregate_daily}\n'
             f'Horizons: {list(cfg.horizons)}\n'
             f'Lags: {cfg.n_lags}\n'
@@ -1825,6 +1840,13 @@ def run_direction_pipeline(
     use_event_features: bool = False,
     event_feature_lags: Iterable[int] = (1, 2, 3),
     event_feature_set: str = 'dense_only',
+    use_kg_features: bool = False,
+    kg_uri: str = 'neo4j://127.0.0.1:7687',
+    kg_user: str | None = None,
+    kg_password: str | None = None,
+    kg_database: str = 'neo4j',
+    kg_timeout_s: float = 30.0,
+    kg_fill_value: float = 0.0,
     model_type: str = 'logistic',
     aggregate_daily: bool = True,
     flat_threshold_strategy: str = 'static',
@@ -1885,6 +1907,13 @@ def run_direction_pipeline(
         use_event_features=bool(use_event_features),
         event_feature_lags=tuple(int(l) for l in event_feature_lags),
         event_feature_set=str(event_feature_set),
+        use_kg_features=bool(use_kg_features),
+        kg_uri=str(kg_uri),
+        kg_user=str(kg_user) if kg_user else None,
+        kg_password=str(kg_password) if kg_password else None,
+        kg_database=str(kg_database),
+        kg_timeout_s=float(kg_timeout_s),
+        kg_fill_value=float(kg_fill_value),
         model_type=model_type,
         aggregate_daily=bool(aggregate_daily),
         flat_threshold_strategy=flat_threshold_strategy,
@@ -1940,6 +1969,18 @@ def run_direction_pipeline(
 
     df = _ensure_price_col(df, cfg.price_col)
     df = _sort_df(df, cfg.company_col, cfg.date_col)
+
+    if cfg.use_kg_features:
+        df = attach_kg_snapshot_features(
+            df,
+            company_col=cfg.company_col,
+            kg_uri=cfg.kg_uri,
+            kg_user=cfg.kg_user,
+            kg_password=cfg.kg_password,
+            kg_database=cfg.kg_database,
+            kg_timeout_s=cfg.kg_timeout_s,
+            kg_fill_value=cfg.kg_fill_value,
+        )
 
     if (cfg.model_type or '').lower() == 'moe':
         _run_moe_pipeline(df, cfg, outdir)
@@ -2054,6 +2095,11 @@ def run_direction_pipeline(
             f'Use event features: {cfg.use_event_features}\n'
             f'Event feature lags: {list(cfg.event_feature_lags)}\n'
             f'Event feature set: {cfg.event_feature_set}\n'
+            f'Use KG features: {cfg.use_kg_features}\n'
+            f'KG URI: {cfg.kg_uri}\n'
+            f'KG database: {cfg.kg_database}\n'
+            f'KG timeout (s): {cfg.kg_timeout_s}\n'
+            f'KG fill value: {cfg.kg_fill_value}\n'
             f'Aggregate daily: {cfg.aggregate_daily}\n'
             f'Horizons: {list(cfg.horizons)}\n'
             f'Lags: {cfg.n_lags}\n'

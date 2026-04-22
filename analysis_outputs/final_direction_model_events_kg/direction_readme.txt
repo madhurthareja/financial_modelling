@@ -2,8 +2,13 @@ Direction classification pipeline
 Model type: ensemble
 Use technical indicators: True
 Use event features: True
-Event feature lags: [1]
-Event feature set: dense_plus_sentiment
+Event feature lags: [1, 2, 3]
+Event feature set: dense_only
+Use KG features: True
+KG URI: neo4j://127.0.0.1:7687
+KG database: neo4j
+KG timeout (s): 30.0
+KG fill value: 0.0
 Aggregate daily: True
 Horizons: [1, 5, 21, 63]
 Lags: 10

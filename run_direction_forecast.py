@@ -1,5 +1,6 @@
 from pathlib import Path
 import argparse
+import os
 import pandas as pd
 from direction_pipeline import run_direction_pipeline
 
@@ -121,6 +122,43 @@ def _parse_args():
         help="Which event features to include when enabled.",
     )
     parser.add_argument(
+        "--use-kg-features",
+        action="store_true",
+        help="Include Neo4j knowledge-graph structural features.",
+    )
+    parser.add_argument(
+        "--kg-uri",
+        default="neo4j://127.0.0.1:7687",
+        help="Neo4j URI for KG feature extraction.",
+    )
+    parser.add_argument(
+        "--kg-user",
+        default=os.getenv("NEO4J_USER") or os.getenv("NEO4J_USERNAME"),
+        help="Neo4j username (or set NEO4J_USER).",
+    )
+    parser.add_argument(
+        "--kg-password",
+        default=os.getenv("NEO4J_PASSWORD"),
+        help="Neo4j password (or set NEO4J_PASSWORD).",
+    )
+    parser.add_argument(
+        "--kg-database",
+        default="neo4j",
+        help="Neo4j database name.",
+    )
+    parser.add_argument(
+        "--kg-timeout-s",
+        type=float,
+        default=30.0,
+        help="Neo4j connection timeout in seconds.",
+    )
+    parser.add_argument(
+        "--kg-fill-value",
+        type=float,
+        default=0.0,
+        help="Fill value for missing KG features.",
+    )
+    parser.add_argument(
         "--binary-direction-only",
         action="store_true",
         help="Train a binary up/down model by removing the flat class.",
@@ -193,18 +231,22 @@ def _default_output_dir(model_type: str) -> str:
     return f"{base}_{model_type}"
 
 
-def _resolve_output_dir(model_type: str, use_event_features: bool, override: str | None) -> str:
+def _resolve_output_dir(model_type: str, use_event_features: bool, use_kg_features: bool, override: str | None) -> str:
     base = _default_output_dir(model_type)
     if override:
         return override
+    if use_event_features and use_kg_features:
+        return f"{base}_events_kg"
     if use_event_features:
-        return f"{base}_causal"
+        return f"{base}_events"
+    if use_kg_features:
+        return f"{base}_kg"
     return f"{base}_baseline"
 
 def main():
     args = _parse_args()
     DATA_FILE = args.data_file
-    OUTPUT_DIR = _resolve_output_dir(args.model_type, args.use_event_features, args.output_dir)
+    OUTPUT_DIR = _resolve_output_dir(args.model_type, args.use_event_features, args.use_kg_features, args.output_dir)
 
     is_tcn = args.model_type == "tcn"
     default_n_lags = 30 if is_tcn else 10
@@ -258,6 +300,13 @@ def main():
         use_event_features=args.use_event_features,
         event_feature_lags=[int(x) for x in args.event_feature_lags.split(',') if x.strip()],
         event_feature_set=args.event_feature_set,
+        use_kg_features=args.use_kg_features,
+        kg_uri=args.kg_uri,
+        kg_user=args.kg_user,
+        kg_password=args.kg_password,
+        kg_database=args.kg_database,
+        kg_timeout_s=args.kg_timeout_s,
+        kg_fill_value=args.kg_fill_value,
         aggregate_daily=True,             # Ensure one row per company/day
         
         # Model Configuration
